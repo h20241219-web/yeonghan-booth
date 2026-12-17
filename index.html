@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부스 아카데미 | 초보 통번역가 퀘스트</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#38bdf8;--deep:#0369a1;--pale:#e0f4fe;--ink:#1e293b;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 'IBM Plex Sans KR',sans-serif;word-break:keep-all}
+header{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:auto;padding:16px 20px;border-bottom:1px solid var(--line)}
+#ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+#ring b{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px}
+main{max-width:640px;margin:auto;padding:24px 20px 110px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.3;letter-spacing:-.02em}h2{font-size:20px}
+.card{border-bottom:1px solid var(--line);padding:16px 0}
+nav{z-index:5;position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav a{flex:1;max-width:104px;text-align:center;font-size:13px;color:#64748b;text-decoration:none;padding:6px 0;border-radius:8px}
+nav a.on{background:var(--pale);color:var(--deep);font-weight:700}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;margin:4px 4px 4px 0;cursor:pointer}
+button.p{background:var(--sky);border-color:var(--sky);font-weight:700}
+input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+.path{list-style:none;padding:0;margin:24px 0}
+.path a{display:flex;gap:14px;color:inherit;text-decoration:none;padding:0 0 22px;position:relative}
+.path i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--sky);background:#fff;display:grid;place-items:center;font-style:normal;z-index:1}
+.path li:not(:last-child) a::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:2px solid var(--pale)}
+.path .ok i{background:var(--sky)}
+.tag{display:inline-block;background:var(--pale);color:var(--deep);border-radius:6px;padding:0 8px;font-size:13px}
+.box{background:var(--pale);border-radius:12px;padding:16px 18px;margin:16px 0}
+label{display:block;padding:6px 0}
+.lock{opacity:.4;filter:grayscale(1)}
+h1,h2{text-wrap:balance;color:#172554}p,li span{text-wrap:pretty}
+.card{border:0;padding:12px 0}
+.air{display:inline-block;background:#172554;color:#fff;border-radius:20px;padding:2px 14px;font-size:13px}.air b{color:#f87171}
+.talk div{width:fit-content;max-width:85%;padding:12px 18px;border-radius:20px 20px 20px 4px;background:var(--pale);margin:10px 0;font-weight:700}
+.talk div+div{margin-left:auto;background:#fef3c7;border-radius:20px 20px 4px 20px}
+.box{background:#fef9e0}
+.stamps{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stamp{width:128px;height:128px;border-radius:50%;border:3px double var(--deep);color:var(--deep);display:grid;place-content:center;text-align:center;background:#fff;transform:rotate(-8deg);font-size:14px;font-weight:700}
+.stamp:nth-child(even){transform:rotate(7deg)}.stamp i{font-style:normal;font-size:30px}
+header,main{max-width:1200px;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.grid,.hero{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grid{margin-top:16px}
+.hero{gap:20px 56px;align-items:start;margin-bottom:24px}
+.grid>.card,.grid>.box{margin:0;border-radius:14px;padding:18px 20px;border:1px solid var(--line);border-top:6px solid var(--sky);box-shadow:0 6px 18px #0369a114}
+.grid>.card:nth-child(even){border-top-color:#fcd34d}
+nav a i{display:block;font-style:normal;font-size:22px;line-height:1.4}
+progress{width:100%;height:10px;accent-color:var(--sky)}
+summary{cursor:pointer;color:var(--deep)}
+.task{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.task input{width:20px;height:20px;flex:none;margin-top:4px}.task small{display:block;color:#64748b}
+#win{position:fixed;inset:0;z-index:20;background:#172554cc;display:grid;place-items:center;padding:20px;overflow:hidden}
+#win>div{background:#fff;border-radius:20px;padding:28px;text-align:center;width:min(340px,100%);position:relative}
+#win .stamp{margin:8px auto 16px;width:150px;height:150px;animation:slam .5s cubic-bezier(.2,1.6,.4,1) both}
+#win span{position:absolute;top:-10%;width:10px;height:16px;animation:fall 2.4s linear forwards}
+@keyframes slam{from{transform:scale(3) rotate(-30deg);opacity:0}}
+@keyframes fall{to{top:110%;transform:rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){#win .stamp{animation:none}#win span{display:none}}
+</style></head><body>
+<header><div><b>부스 아카데미</b><br><small id="stat"></small></div><div id="ring" role="img"><b id="pc"></b></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const C=[
+['통번역의 세계','영한은 영어를 한국어로, 한영은 한국어를 영어로 옮깁니다. 번역은 글을, 통역은 말을 다룹니다. 통역에는 화자가 말을 끊으면 옮기는 순차통역과, 말하는 동안 거의 동시에 옮기는 동시통역이 있습니다.','화자의 발언과 거의 동시에 옮기는 방식은?',['순차통역','동시통역','서면번역'],1],
+['직역과 의역','단어가 아니라 뜻과 상황을 옮깁니다. 관용구를 글자 그대로 옮기면 뜻이 사라지기 쉽습니다.','“Break a leg!”를 공연 직전에 들었다면?',['다리 조심해','잘하고 와!','다리를 부러뜨려'],1],
+['노트테이킹','순차통역 노트는 받아쓰기가 아닙니다. 기호와 약어로 주어, 동사, 논리 관계를 적고 기억을 돕습니다.','좋은 통역 노트는?',['모든 단어를 적는다','숫자만 적는다','의미의 뼈대를 적는다'],2],
+['동시통역 부스','동시통역은 집중력 소모가 커서 보통 두 명 이상이 20~30분 간격으로 교대합니다.','동시통역사가 교대하는 주된 이유는?',['집중력 유지','장비 충전','언어 변경'],0],
+['AI와 MTPE','MTPE는 기계번역 결과를 사람이 고치는 작업입니다. 오역, 누락, 용어 일관성, 말투를 확인합니다.','AI 번역문을 받으면 먼저 할 일은?',['그대로 납품','원문과 대조','글꼴 변경'],1]];
+const N=[['three hundred fifty thousand',350000],['one point two million',1200000],['forty-five billion',45000000000],['seventeen thousand and six',17006],['eight point five billion',8500000000]];
+const R=['견습 통번역사','주니어 통번역사','전문 통번역사','국제회의 통역사'];
+const T=[['🎙️ 회의·비즈니스 통역','회의와 협상에서 영어와 한국어를 오가요.','순발력, 배경지식','통역대학원 입시 자료로 순차통역 연습'],['🎬 영상·콘텐츠 번역','영어 영상에 한국어 자막을, 한국 콘텐츠에 영어 자막을 달아요.','말맛, 압축하는 힘','1분 영상에 자막을 달아 샘플 만들기'],['🎮 게임·IT 현지화','영어 화면 문구를 한국 사용자에게 자연스럽게 바꿔요.','용어 관리, 꼼꼼함','앱 화면 하나를 골라 용어집과 번역안 만들기']];
+const M=[['행사 안내 방송','We appreciate your patience. The session will begin shortly.','기다려 주셔서 감사합니다. 곧 세션을 시작하겠습니다.'],['관용구 살리기','Don’t worry, this test is a piece of cake.','걱정 마, 이번 시험은 식은 죽 먹기야.'],['한→영 회의 인사','바쁘신 중에도 참석해 주셔서 감사합니다.','Thank you for joining us despite your busy schedule.'],['AI 번역 고치기','원문: She has been working here since 2020.\nAI 번역: 그녀는 2020년 동안 여기서 일했다.','2020년부터 여기서 일하고 있다. (since는 시작 시점)']];
+M.push(['영상 자막: 짧게 옮기기','I can’t believe you actually did that.','네가 진짜 해냈다고?'],['게임 화면 현지화','Are you sure you want to quit? Unsaved progress will be lost.','종료할까요? 저장하지 않은 진행 상황은 사라져요.']);
+const H=[['초급','patience를 “인내”로만 옮기면 방송이 딱딱해져요.'],['초급','a piece of cake는 음식 이야기가 아니에요.'],['중급','“Despite ~”를 쓰면 “바쁘신 중에도”를 살릴 수 있어요.'],['중급','since와 during의 차이를 확인하세요.'],['고급','자막은 한눈에 읽혀야 해요. 12자 안팎으로 줄여 보세요.'],['고급','버튼을 누르기 전 사용자가 알아야 할 결과를 분명히 쓰세요.']];
+const D=['소리 내어 읽고 막힌 표현 3개를 적어요.','분야 하나를 골라 영어·한국어·예문을 정리해요.','같은 기사의 영문과 국문을 놓고 다른 점을 적어요.','메모하며 듣고 우리말로 말한 뒤 녹음해요.','하루 지나면 어색한 문장이 더 잘 보여요.','오역, 누락, 용어, 말투를 표시하며 고쳐요.','원문, 번역문, 선택한 이유를 함께 남겨요.','속도, 군말, 빠진 정보를 확인해요.','샘플 3편과 용어집을 한 장에 모아요.'];
+const G=['목표: 두 언어에 매일 노출되기','목표: 직접 옮기고 고쳐 보기','목표: 보여 줄 수 있는 결과물 만들기'];
+const W=[['1~4주 · 기초 다지기',['매일 뉴스 한 문단 소리 내어 읽기','관심 분야 용어집 30개 만들기','원문과 번역문 비교 노트 3편']],['5~8주 · 실전 연습',['1분 연설 듣고 순차통역 녹음하기','짧은 글 번역 후 하루 뒤 고쳐 쓰기','기계번역 결과 MTPE 3건']],['9~12주 · 증명하기',['번역 샘플 3편 다듬기','통역 녹음 자가 평가하기','포트폴리오 한 페이지 완성하기']]];
+let s={done:[],ear:0,m:{},road:[],track:-1},n=0;
+try{Object.assign(s,JSON.parse(localStorage.booth||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const mc=()=>Object.keys(s.m).length;
+const xp=()=>s.done.length*40+s.ear*20+mc()*60+s.road.length*20;
+const B=()=>[['🧭','진로 탐색',s.track>=0],['📚','코스 완주',s.done.length==5],['🎧','밝은 귀',s.ear==5],['✍️','번역 완주',mc()==M.length],['🏆','12주 완주',s.road.length==9]];
+let ac,seen,last;
+function sound(notes){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+function win(b){const all=B().every(x=>x[2]);$('win')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="win" role="dialog" aria-modal="true" aria-label="배지 획득">${[...Array(40)].map((_,i)=>`<span style="left:${Math.random()*100}%;background:${['#38bdf8','#fcd34d','#f87171'][i%3]};animation-delay:${Math.random()}s"></span>`).join('')}<div><h2>${all?'모든 퀘스트 완료!':'축하합니다!'}</h2><div class="stamp"><i>${b[0]}</i>${b[1]}</div><p>${all?'배지를 모두 모았어요. 수료를 축하해요!':'새 배지를 획득했어요.'}</p><button class="p" onclick="document.getElementById('win').remove()">계속하기</button></div></div>`);document.querySelector('#win button').focus();sound([523,659,784,1047,784,1047])}
+function reward(){const got=B().filter(x=>x[2]),fresh=got.filter(x=>!seen.includes(x[1]));seen.push(...fresh.map(x=>x[1]));if(fresh.length)win(fresh[0]);else if(xp()>last)sound([660,990]);last=xp()}
+function reset(el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='정말 지울까요? 한 번 더 누르면 초기화';return}try{localStorage.removeItem('booth')}catch(e){}s={done:[],ear:0,m:{},road:[],track:-1};seen=[];last=0;head();location.hash='home'}
+function save(){try{localStorage.booth=JSON.stringify(s)}catch(e){}head();reward()}
+function head(){
+ const h=location.hash.slice(1)||'home';
+ $('nav').innerHTML=[['home','홈','🏠'],['guide','진로','🧭'],['course','코스','📚'],['mission','미션','🎯'],['road','로드맵','🗺️'],['badge','배지','🏅']].map(([k,t,c])=>`<a href="#${k}" class="${k==h||(h=='ear'&&k=='mission')?'on':''}"><i>${c}</i>${t}</a>`).join('');
+ const l=Math.min(3,Math.floor(xp()/150)),q=l==3?100:Math.floor(xp()%150/1.5);
+ $('stat').textContent=`Lv.${l+1} ${R[l]} · ${xp()} XP`;$('pc').textContent=q+'%';
+ $('ring').style.background=`conic-gradient(var(--sky) ${q}%,var(--pale) 0)`;$('ring').setAttribute('aria-label','다음 레벨까지 진행률 '+q+'%');
+}
+const V={
+home:()=>`<div class="hero"><div><span class="air"><b>●</b> ON AIR 🎧 영한 통번역 부스</span><h1>예비 영한 통번역가의<br>연습실</h1><p>English ↔ 한국어<br>두 언어를 잇고 싶은 초보를 위한 12주 가이드예요.</p><div class="talk"><div lang="en">Hello, nice to meet you.</div><div>안녕하세요, 반갑습니다.</div></div><div class="box"><b>내가 그리는 미래의 나</b><br>영어와 한국어 사이의 맥락까지 전하고, AI를 도구로 다루는 통번역 전문가</div></div><div><ol class="path">${[['guide','진로 정하기','나에게 맞는 분야 찾기',s.track>=0],['course','개념 익히기','레슨과 퀴즈 5개',s.done.length==5],['mission','미션 도전','숫자 통역과 번역 6개',s.ear==5&&mc()==M.length],['road','12주 실천','과제 9개와 포트폴리오',s.road.length==9]].map((x,i)=>`<li><a href="#${x[0]}" class="${x[3]?'ok':''}"><i>${x[3]?'✓':i+1}</i><span><b>${x[1]}</b><br>${x[2]}</span></a></li>`).join('')}</ol></div></div><div class="card"><h2>만든 사람</h2><p><b>기획·개발</b> 유정아<br><b>소속</b> 한림대학교 영어영문학과<br><b>문의</b> <a href="mailto:h20241219@glab.hallym.ac.kr" style="color:var(--deep);overflow-wrap:anywhere">h20241219@glab.hallym.ac.kr</a></p><small>AI와 함께 기획하고 만들었습니다.</small></div>`,
+guide:()=>`<h2>어떤 순간이 가장 끌리나요?</h2>${['사람들 앞에서 바로 말을 전할 때','영상 속 대사의 말맛을 살릴 때','앱과 게임이 자연스럽게 읽힐 때'].map((x,i)=>`<button class="${s.track==i?'p':''}" onclick="s.track=${i};save();show()">${x}</button>`).join('')}<div class="grid">${T.map((t,i)=>`<div class="${s.track==i?'box':'card'}">${s.track==i?'<span class="tag">나의 추천 진로</span>':''}<h2>${t[0]}</h2><p>${t[1]}<br><b>필요한 힘</b> ${t[2]}<br><b>첫걸음</b> ${t[3]}</p></div>`).join('')}</div>`,
+course:()=>'<h2>영한 통번역 5개 코스</h2><div class="grid">'+C.map((c,i)=>`<div class="card"><h2>${s.done.includes(i)?'✅ ':''}${c[0]}</h2><p>${c[1]}</p><b>${c[2]}</b><div>${c[3].map((o,j)=>`<button onclick="quiz(${i},${j})">${o}</button>`).join('')}</div><p id="q${i}" aria-live="polite"></p></div>`).join('')+'</div>',
+ear:()=>`<a href="#mission">← 미션 목록</a><h2>숫자 통역 훈련 (${s.ear}/5)</h2><div class="card">${s.ear<5?`<p>영어 숫자를 듣고 아라비아 숫자로 적으세요.</p><button class="p" onclick="say()">듣기</button><button onclick="$('m').textContent=N[s.ear][0]">소리가 안 나면 글로 보기</button><input id="a" inputmode="numeric" aria-label="정답 숫자" placeholder="예: 25000"><button onclick="check()">정답 확인</button><p id="m" aria-live="polite"></p>`:'🎧 다섯 문제를 모두 통과했습니다!'}</div>`,
+mission:()=>`<h2>미션 (${mc()+(s.ear==5?1:0)}/7)</h2><progress max="7" value="${mc()+(s.ear==5?1:0)}" aria-label="미션 진행률"></progress><p>초급부터 고급까지 도전하세요. 번역 하나에 60 XP예요.</p><div class="box"><b>🎧 숫자 통역</b> <span class="tag">${s.ear}/5</span><p>영어로 들은 큰 숫자를 받아 적어요.</p><a href="#ear"><button class="p">도전하기</button></a></div><div class="grid">${M.map((m,i)=>`<div class="card"><h2>${s.m[i]?'✅ ':''}${m[0]}</h2><span class="tag">${H[i][0]}</span><p style="white-space:pre-line">${m[1]}</p><textarea id="t${i}" rows="2" aria-label="${m[0]} 번역">${(s.m[i]||'').replace(/</g,'&lt;')}</textarea><details><summary>힌트 보기</summary>${H[i][1]}</details><button class="p" onclick="send(${i})">제출하고 예시 보기</button><p id="m${i}" aria-live="polite">${s.m[i]?'예시: '+m[2]:''}</p></div>`).join('')}</div>`,
+road:()=>`<h2>12주 로드맵</h2><p>전체 ${s.road.length}/9 완료 · 과제 하나에 20 XP</p><progress max="9" value="${s.road.length}" aria-label="전체 진행률"></progress><div class="box"><b>이번에 할 일</b><br>${s.road.length==9?'12주를 모두 마쳤어요. 🎉':W.flatMap(w=>w[1]).find((t,k)=>!s.road.includes(k))}</div><div class="grid">${W.map((w,a)=>`<div class="card"><h2>${['🌱','🌿','🌳'][a]} ${w[0]}</h2><p>${G[a]}<br><span class="tag">${s.road.filter(k=>Math.floor(k/3)==a).length}/3 완료</span></p>${w[1].map((t,b)=>{const k=a*3+b;return `<label class="task"><input type="checkbox" ${s.road.includes(k)?'checked':''} onchange="tick(${k})"><span><b>${t}</b><small>${D[k]}</small></span></label>`}).join('')}</div>`).join('')}</div>`,
+badge:()=>{const b=B();return '<h2>배지 도장</h2><div class="stamps">'+b.map(x=>`<div class="stamp ${x[2]?'':'lock'}"><i>${x[0]}</i>${x[1]}<br><small>${x[2]?'획득':'잠김'}</small></div>`).join('')+'</div>'+(b.every(x=>x[2])?'<div class="box"><h2>수료증</h2><p>부스 아카데미의 모든 퀘스트를 마쳤습니다. 🎉</p></div>':'')+'<p><button onclick="reset(this)">↺ 기록 초기화</button></p>'}};
+function show(){$('app').innerHTML=(V[location.hash.slice(1)]||V.home)();head();scrollTo(0,0)}
+function quiz(i,j){const ok=C[i][4]==j;if(ok&&!s.done.includes(i)){s.done.push(i);save()}$('q'+i).textContent=ok?'정답입니다! 레슨 완료 (+40 XP)':'아쉬워요. 설명을 다시 읽고 골라 보세요.'}
+function say(){if(!window.speechSynthesis){$('m').textContent=N[s.ear][0];return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(N[s.ear][0]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+function check(){if(+$('a').value.replace(/[, ]/g,'')===N[s.ear][1]){s.ear++;save();show()}else $('m').textContent='다시 들어 보세요. thousand, million, billion의 자릿수에 주의!'}
+function send(i){const t=$('t'+i).value.trim();if(t.length<5){$('m'+i).textContent='먼저 5자 이상 번역해 보세요.';return}s.m[i]=t;save();$('m'+i).textContent='예시: '+M[i][2]+' (+60 XP)'}
+function tick(k){const y=scrollY;s.road=s.road.includes(k)?s.road.filter(x=>x!=k):[...s.road,k];save();show();scrollTo(0,y)}
+seen=B().filter(x=>x[2]).map(x=>x[1]);last=xp();onhashchange=show;show();
+</script></body></html>
